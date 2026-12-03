@@ -1,0 +1,21 @@
+# Chỉ đưa bài cuối kỳ "Nguyên Du" lên GitHub, bỏ các bài tập cũ trong thư mục này
+/*
+!/.gitignore
+!/README.md
+!/WebDuLich/
+!/PSD/
+!/anh/
+
+# Visual Studio / .NET
+WebDuLich/bin/
+WebDuLich/obj/
+WebDuLich/.vs/
+.vs/
+*.user
+*.suo
+
+# Dữ liệu chạy thử (tự tạo lại từ seed.json khi chạy)
+WebDuLich/Data/db.json
+
+# File tạm của script Photoshop
+PSD/scripts/log.txt

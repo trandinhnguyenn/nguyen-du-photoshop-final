@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên Du · Hành trình của Đình Nguyên</title>
+  <meta name="description" content="Website giới thiệu những nước mình đã du lịch — ảnh ghép bằng Adobe Photoshop." />
+  <link rel="icon" href="img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="vendor/flags/css/flag-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Màn hình chờ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-plane">✈</div>
+    <div class="pre-text">Đang cất cánh<span>...</span></div>
+  </div>
+
+  <div id="scroll-progress"></div>
+
+  <header id="topbar">
+    <a href="#home" class="brand"><img src="img/logo.png" alt="" onerror="this.style.display='none'" /><span>Nguyên <em>Du</em></span></a>
+    <nav id="nav">
+      <a href="#home">Trang chủ</a>
+      <a href="#map-section">Bản đồ</a>
+      <a href="#trips">Điểm đến</a>
+      <a href="#backstage">Hậu trường PS</a>
+      <a href="#passport">Hộ chiếu</a>
+      <a href="#quiz">Đố vui</a>
+      <a href="#guestbook">Lưu bút</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="sound-toggle" title="Bật/tắt âm thanh" aria-label="Âm thanh">🔈</button>
+      <button class="icon-btn" id="theme-toggle" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện">🌙</button>
+      <button class="icon-btn" id="menu-toggle" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Nhật ký du lịch · Photoshop Final Project</p>
+      <h1 class="hero-title"><span>Năm đất nước,</span><span><em>một</em> chiếc ba lô.</span></h1>
+      <p class="hero-sub">Mình là <strong id="owner-name">Đình Nguyên</strong> — và đây là <span id="typed"></span><span class="caret">|</span></p>
+      <div class="hero-cta">
+        <a href="#trips" class="btn btn-primary">Bắt đầu hành trình →</a>
+        <button class="btn btn-ghost" id="tour-btn">▶ Bay một vòng thế giới</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><b data-count="countries">0</b><span>quốc gia</span></div>
+      <div><b data-count="km">0</b><span>km đã bay</span></div>
+      <div><b data-count="likes">0</b><span>lượt thích</span></div>
+      <div><b data-count="visits">0</b><span>lượt ghé thăm</span></div>
+    </div>
+    <a href="#map-section" class="scroll-hint" aria-label="Cuộn xuống"><span></span></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- BẢN ĐỒ -->
+  <section id="map-section" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 — Bản đồ hành trình</p>
+      <h2>Mình đã đặt chân tới đâu?</h2>
+      <p class="lead">Bấm vào ghim để xem nhanh, hoặc để máy bay tự dẫn đường qua từng điểm đến.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <div id="map"></div>
+      <div class="map-panel">
+        <div class="map-list" id="map-list"></div>
+        <div class="map-buttons">
+          <button class="btn btn-small" id="fly-btn">✈ Bay theo lộ trình</button>
+          <button class="btn btn-small btn-ghost" id="map-reset">⟲ Toàn cảnh</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ĐIỂM ĐẾN -->
+  <section id="trips" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 — Điểm đến</p>
+      <h2>Bộ sưu tập chuyến đi</h2>
+      <p class="lead">Mỗi tấm ảnh là một file Photoshop: mình được tách nền bằng <em>Select Subject</em> rồi ghép vào phong cảnh, chỉnh màu và ánh sáng cho khớp.</p>
+    </div>
+    <div class="toolbar reveal">
+      <div class="search">
+        <span>⌕</span>
+        <input type="search" id="search" placeholder="Tìm nước, địa danh, từ khóa…" autocomplete="off" />
+      </div>
+      <div class="chips" id="region-chips">
+        <button class="chip active" data-region="all">Tất cả</button>
+        <button class="chip" data-region="asia">Châu Á</button>
+        <button class="chip" data-region="europe">Châu Âu</button>
+        <button class="chip" data-region="america">Châu Mỹ</button>
+        <button class="chip" data-region="africa">Châu Phi</button>
+      </div>
+      <select id="sort" aria-label="Sắp xếp">
+        <option value="date">Theo thời gian</option>
+        <option value="likes">Nhiều tim nhất</option>
+        <option value="rating">Điểm cao nhất</option>
+      </select>
+      <div class="view-toggle">
+        <button class="icon-btn active" data-view="grid" title="Dạng lưới">▦</button>
+        <button class="icon-btn" data-view="list" title="Dạng danh sách">☰</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden>Không tìm thấy chuyến đi nào phù hợp 🧭</p>
+  </section>
+
+  <!-- HẬU TRƯỜNG PHOTOSHOP -->
+  <section id="backstage" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 — Hậu trường Photoshop</p>
+      <h2>Trước & sau khi chỉnh sửa</h2>
+      <p class="lead">Kéo thanh trượt để so sánh ảnh phong cảnh gốc với ảnh đã ghép. Bên cạnh là các kỹ thuật dùng trong file PSD.</p>
+    </div>
+    <div class="bs-tabs reveal" id="bs-tabs"></div>
+    <div class="backstage reveal">
+      <div class="compare" id="compare">
+        <img class="compare-after" id="cmp-after" alt="Ảnh sau khi ghép" />
+        <div class="compare-before-wrap" id="cmp-before-wrap"><img id="cmp-before" alt="Ảnh gốc" /></div>
+        <div class="compare-handle" id="cmp-handle"><span>⟷</span></div>
+        <span class="cmp-label l">TRƯỚC</span><span class="cmp-label r">SAU</span>
+      </div>
+      <div class="bs-info">
+        <h3 id="bs-title"></h3>
+        <p class="muted" id="bs-psd"></p>
+        <ol class="layers" id="bs-tech"></ol>
+        <div class="bs-buttons">
+          <button class="btn btn-small" id="bs-auto">▶ Tự chạy so sánh</button>
+          <button class="btn btn-small btn-ghost" id="bs-zoom">⤢ Xem toàn màn hình</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HỘ CHIẾU -->
+  <section id="passport" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 — Hộ chiếu của bạn</p>
+      <h2>Sưu tầm đủ con dấu</h2>
+      <p class="lead">Mở xem chi tiết từng nước để nhận con dấu. Đủ bộ sẽ có bất ngờ!</p>
+    </div>
+    <div class="passport reveal">
+      <div class="pp-cover">
+        <div class="pp-emblem">✦</div>
+        <div class="pp-title">HỘ CHIẾU<br/><small>PASSPORT</small></div>
+        <div class="pp-progress"><div id="pp-bar"></div></div>
+        <p id="pp-text">0 / 5 con dấu</p>
+        <button class="btn btn-small btn-ghost" id="pp-reset">Xóa con dấu</button>
+      </div>
+      <div class="pp-page" id="stamps"></div>
+    </div>
+  </section>
+
+  <!-- ĐỐ VUI -->
+  <section id="quiz" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">05 — Đố vui</p>
+      <h2>Đoán xem mình đang ở đâu?</h2>
+      <p class="lead">Ảnh bị làm mờ dần rõ theo thời gian. Trả lời càng nhanh càng nhiều điểm.</p>
+    </div>
+    <div class="quiz-wrap reveal">
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-start" id="quiz-start">
+          <p>5 câu hỏi · mỗi câu tối đa 20 điểm</p>
+          <button class="btn btn-primary" id="quiz-go">Bắt đầu chơi</button>
+        </div>
+        <div class="quiz-play" id="quiz-play" hidden>
+          <div class="quiz-top"><span id="q-index">Câu 1/5</span><span id="q-score">0 điểm</span><span id="q-timer">10s</span></div>
+          <div class="quiz-img"><img id="q-img" alt="Ảnh đố vui" /></div>
+          <div class="quiz-options" id="q-options"></div>
+        </div>
+        <div class="quiz-end" id="quiz-end" hidden>
+          <h3>Bạn được <span id="q-final">0</span> điểm!</h3>
+          <form id="score-form" class="inline-form">
+            <input id="score-name" placeholder="Tên của bạn" maxlength="30" required />
+            <button class="btn btn-small">Lưu điểm</button>
+          </form>
+          <button class="btn btn-small btn-ghost" id="quiz-again">Chơi lại</button>
+        </div>
+      </div>
+      <div class="leaderboard">
+        <h3>🏆 Bảng xếp hạng</h3>
+        <ol id="leaderboard"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- LƯU BÚT -->
+  <section id="guestbook" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">06 — Sổ lưu bút</p>
+      <h2>Để lại lời nhắn cho mình nhé</h2>
+      <p class="lead">Bạn muốn mình đi nước nào tiếp theo?</p>
+    </div>
+    <form id="gb-form" class="gb-form reveal">
+      <input id="gb-name" placeholder="Tên của bạn" maxlength="40" required />
+      <input id="gb-wish" placeholder="Nước bạn muốn mình đi tiếp (tuỳ chọn)" maxlength="60" />
+      <textarea id="gb-text" placeholder="Lời nhắn…" maxlength="300" rows="3" required></textarea>
+      <div class="gb-row">
+        <div class="swatches" id="swatches">
+          <button type="button" class="sw active" data-color="#ffe08a" style="background:#ffe08a"></button>
+          <button type="button" class="sw" data-color="#ffb3c7" style="background:#ffb3c7"></button>
+          <button type="button" class="sw" data-color="#b5e8c9" style="background:#b5e8c9"></button>
+          <button type="button" class="sw" data-color="#bcd7ff" style="background:#bcd7ff"></button>
+          <button type="button" class="sw" data-color="#e2c9ff" style="background:#e2c9ff"></button>
+        </div>
+        <span class="counter" id="gb-count">0/300</span>
+        <button class="btn btn-primary">Dán lên tường 📌</button>
+      </div>
+    </form>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Nguyên Du</strong> · Bài cuối kỳ môn Adobe Photoshop · <span id="year"></span></p>
+    <p>Sinh viên thực hiện: <strong>Đình Nguyên</strong> · MSSV: <strong>2415053122225</strong></p>
+    <p class="muted">Ảnh ghép thực hiện bằng Adobe Photoshop. Ảnh phong cảnh gốc: Unsplash / Pexels.</p>
+    <a href="admin.html" class="muted small">Quản trị</a>
+  </footer>
+
+  <button id="to-top" aria-label="Lên đầu trang">↑</button>
+
+  <!-- MODAL CHI TIẾT -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button class="modal-close icon-btn" data-close aria-label="Đóng">✕</button>
+      <div class="m-media">
+        <img id="m-img" alt="" />
+        <div class="m-media-btns">
+          <button class="icon-btn" id="m-swap" title="Xem ảnh gốc / ảnh ghép">◐</button>
+          <button class="icon-btn" id="m-full" title="Toàn màn hình">⤢</button>
+          <button class="icon-btn" id="m-download" title="Tải ảnh">⤓</button>
+        </div>
+        <span class="m-badge" id="m-badge">ẢNH ĐÃ GHÉP</span>
+      </div>
+      <div class="m-body">
+        <p class="eyebrow" id="m-place"></p>
+        <h2 id="m-title"></h2>
+        <p class="muted" id="m-date"></p>
+        <blockquote id="m-quote"></blockquote>
+        <p id="m-story"></p>
+        <div class="tags" id="m-tags"></div>
+        <div class="m-actions">
+          <button class="like-btn" id="m-like"><span class="heart">♥</span> <b id="m-likes">0</b></button>
+          <div class="stars" id="m-stars" aria-label="Chấm điểm">
+            <button data-s="1">★</button><button data-s="2">★</button><button data-s="3">★</button><button data-s="4">★</button><button data-s="5">★</button>
+          </div>
+          <span class="muted small" id="m-rating"></span>
+          <button class="icon-btn" id="m-share" title="Sao chép liên kết">🔗</button>
+        </div>
+        <details class="m-tech">
+          <summary>Kỹ thuật Photoshop đã dùng</summary>
+          <ul id="m-tech"></ul>
+        </details>
+        <h3 class="m-sub">Bình luận <span id="m-ccount"></span></h3>
+        <form id="c-form" class="inline-form">
+          <input id="c-name" placeholder="Tên" maxlength="40" required />
+          <input id="c-text" placeholder="Viết bình luận…" maxlength="400" required />
+          <button class="btn btn-small">Gửi</button>
+        </form>
+        <ul class="comments" id="m-comments"></ul>
+      </div>
+      <div class="m-nav">
+        <button class="icon-btn" id="m-prev" aria-label="Nước trước">←</button>
+        <button class="icon-btn" id="m-next" aria-label="Nước sau">→</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lb-img" alt="" />
+    <button class="icon-btn lb-close" id="lb-close" aria-label="Đóng">✕</button>
+    <div class="lb-zoom">
+      <button class="icon-btn" id="lb-out">−</button>
+      <button class="icon-btn" id="lb-in">+</button>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <canvas id="confetti"></canvas>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

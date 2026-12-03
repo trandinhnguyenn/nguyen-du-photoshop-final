@@ -1,0 +1,14 @@
+﻿HUONG DAN BO ANH
+================
+Moi thu muc la 1 nuoc. Bo vao do:
+  - 1 anh phong canh cua nuoc do (kho ngang, cang net cang tot, tu 1920px tro len)
+  - 1 anh cua ban (toan than, ro net, khong bi cat chan)
+Ten file dat tuy y. Neu bo nhieu anh thi nhan cho Claude biet anh nao di voi anh nao.
+
+01_NhatBan : Nui Phu Si + chua Chureito mua hoa anh dao  | anh ban: dung thang, nhin ong kinh
+02_Phap    : Thap Eiffel nhin tu Trocadero (hoang hon)   | anh ban: dung nghieng, chi tay / ngang nhin
+03_Y       : Dau truong La Ma (Colosseum) ban ngay       | anh ban: ngoi hoac dung tua
+04_HanQuoc : Cung Gyeongbokgung mua thu                  | anh ban: gio tay chao / dang tay
+05_My      : Times Square ban dem                        | anh ban: quay lung hoac nua lung nhin len
+06_AiCap   : (tuy chon) Kim tu thap Giza
+07_Banner  : 1-2 anh dep nhat cua ban de ghep banner trang chu

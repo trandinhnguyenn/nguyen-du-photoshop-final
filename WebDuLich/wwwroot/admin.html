@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị · Nguyên Du</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/flags/css/flag-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { padding: 2rem clamp(1rem, 5vw, 4rem); }
+    h1 { font-family: var(--serif); font-size: 2.4rem; }
+    .login { max-width: 360px; margin: 15vh auto; display: flex; flex-direction: column; gap: 0.8rem; text-align: center; }
+    .admin-top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .admin-top .spacer { flex: 1; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
+    .trip-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem; border-radius: 10px; cursor: pointer; }
+    .trip-row:hover, .trip-row.active { background: var(--line); }
+    .trip-row img { width: 54px; height: 40px; object-fit: cover; border-radius: 6px; }
+    form.edit { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    form.edit label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
+    form.edit .full { grid-column: 1 / -1; }
+    .prev { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; background: var(--bg2); }
+    .row-btns { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .danger { background: #ef4444 !important; color: #fff !important; }
+    .mini-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; max-height: 300px; overflow: auto; margin-top: 0.6rem; }
+    .mini-list li { display: flex; gap: 0.5rem; align-items: start; background: var(--bg2); padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.88rem; }
+    .mini-list li span { flex: 1; }
+    .mini-list button { color: #ef4444; }
+    .stats-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .stats-row div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1.2rem; }
+    .stats-row b { font-family: var(--serif); font-size: 1.6rem; display: block; }
+    @media (max-width: 900px) { .grid, form.edit { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="login" id="login">
+    <h1>🔐 Quản trị</h1>
+    <p class="muted">Đăng nhập để thêm / sửa / xóa chuyến đi</p>
+    <form id="login-form" class="inline-form" style="flex-direction:column">
+      <input type="password" id="pw" placeholder="Mật khẩu" required />
+      <button class="btn btn-primary">Đăng nhập</button>
+    </form>
+    <a href="/" class="muted small">← Về trang chủ</a>
+  </div>
+
+  <div id="app" hidden>
+    <div class="admin-top">
+      <h1>Bảng điều khiển</h1>
+      <span class="spacer"></span>
+      <a href="/" class="btn btn-small btn-ghost">← Trang chủ</a>
+      <button class="btn btn-small btn-ghost" id="reset">Khôi phục dữ liệu mẫu</button>
+      <button class="btn btn-small" id="logout">Đăng xuất</button>
+    </div>
+    <div class="stats-row" id="stats"></div>
+    <div class="grid">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+          <h3>Chuyến đi</h3>
+          <button class="btn btn-small btn-primary" id="new">+ Thêm</button>
+        </div>
+        <div id="list"></div>
+      </div>
+      <div class="panel">
+        <form class="edit" id="edit">
+          <label>Tên quốc gia<input name="name" required /></label>
+          <label>Địa danh<input name="place" /></label>
+          <label>Mã quốc gia 2 chữ (vd: jp, fr, eg)<input name="flag" maxlength="6" /></label>
+          <label>Khu vực
+            <select name="region"><option value="asia">Châu Á</option><option value="europe">Châu Âu</option><option value="america">Châu Mỹ</option><option value="africa">Châu Phi</option><option value="oceania">Châu Đại Dương</option></select>
+          </label>
+          <label>Ngày đến<input type="date" name="date" /></label>
+          <label>Màu chủ đạo<input type="color" name="color" /></label>
+          <label>Vĩ độ (lat)<input type="number" step="any" name="lat" /></label>
+          <label>Kinh độ (lng)<input type="number" step="any" name="lng" /></label>
+          <label>Khoảng cách (km)<input type="number" name="distanceKm" /></label>
+          <label>File PSD<input name="psd" /></label>
+          <label class="full">Mô tả ngắn<textarea name="description" rows="2"></textarea></label>
+          <label class="full">Câu chuyện<textarea name="story" rows="4"></textarea></label>
+          <label class="full">Câu trích<input name="quote" /></label>
+          <label class="full">Thẻ (phân tách bằng dấu phẩy)<input name="tags" /></label>
+          <label class="full">Kỹ thuật Photoshop (phân tách bằng dấu phẩy)<input name="techniques" /></label>
+          <label>Ảnh gốc<img class="prev" id="prev-before" alt="" /><input name="imageBefore" /><input type="file" accept="image/*" data-target="imageBefore" /></label>
+          <label>Ảnh đã ghép<img class="prev" id="prev-after" alt="" /><input name="imageAfter" /><input type="file" accept="image/*" data-target="imageAfter" /></label>
+          <div class="row-btns">
+            <button class="btn btn-primary" type="submit">💾 Lưu</button>
+            <button class="btn btn-ghost danger" type="button" id="del">🗑 Xóa chuyến đi</button>
+          </div>
+        </form>
+        <h3 style="margin-top:1.5rem">Bình luận của chuyến đi này</h3>
+        <ul class="mini-list" id="comments"></ul>
+        <h3 style="margin-top:1.5rem">Sổ lưu bút</h3>
+        <ul class="mini-list" id="guestbook"></ul>
+      </div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    let token = sessionStorage.getItem('token');
+    let trips = [], sel = null;
+    function toast(m, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2500); }
+    async function api(url, opts = {}) {
+      const r = await fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401 && url !== '/api/login') { sessionStorage.removeItem('token'); location.reload(); }
+      if (!r.ok) throw new Error(d.error || 'Lỗi');
+      return d;
+    }
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    $('#login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      try { token = (await api('/api/login', { method: 'POST', body: { password: $('#pw').value } })).token; sessionStorage.setItem('token', token); start(); }
+      catch (err) { toast(err.message, true); }
+    };
+    $('#logout').onclick = () => { sessionStorage.removeItem('token'); location.reload(); };
+    $('#reset').onclick = async () => { if (!confirm('Khôi phục toàn bộ dữ liệu mẫu? Mọi bình luận, lượt thích sẽ mất.')) return; await api('/api/reset', { method: 'POST' }); toast('Đã khôi phục'); load(); };
+
+    async function start() { $('#login').hidden = true; $('#app').hidden = false; load(); }
+    async function load() {
+      trips = await api('/api/trips?sort=date');
+      const s = await api('/api/stats');
+      $('#stats').innerHTML = [['Lượt truy cập', s.visits], ['Quốc gia', s.countries], ['Lượt thích', s.likes], ['Bình luận', s.comments], ['Lưu bút', s.guestbook], ['Điểm TB', s.avgRating]].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
+      $('#list').innerHTML = trips.map((t) => `<div class="trip-row ${sel === t.id ? 'active' : ''}" data-id="${t.id}"><img src="${t.imageAfter}" onerror="this.style.visibility='hidden'"/><div><b><span class="fi fi-${esc(t.flag)}"></span> ${esc(t.name)}</b><br/><small class="muted">♥ ${t.likes} · 💬 ${t.commentCount} · ★ ${t.rating}</small></div></div>`).join('');
+      document.querySelectorAll('.trip-row').forEach((r) => (r.onclick = () => select(r.dataset.id)));
+      select(sel && trips.find((t) => t.id === sel) ? sel : trips[0]?.id);
+      const gb = await api('/api/guestbook');
+      $('#guestbook').innerHTML = gb.map((g) => `<li><span><b>${esc(g.name)}:</b> ${esc(g.text)}</span><button data-gb="${g.id}">✕</button></li>`).join('') || '<li class="muted">Trống</li>';
+      document.querySelectorAll('[data-gb]').forEach((b) => (b.onclick = async () => { await api('/api/guestbook/' + b.dataset.gb, { method: 'DELETE' }); toast('Đã xóa'); load(); }));
+    }
+    async function select(id) {
+      sel = id || null;
+      document.querySelectorAll('.trip-row').forEach((r) => r.classList.toggle('active', r.dataset.id === sel));
+      const f = $('#edit'), t = trips.find((x) => x.id === sel) || { region: 'asia', color: '#ff7a45', tags: [], techniques: [] };
+      for (const el of f.elements) {
+        if (!el.name) continue;
+        const v = t[el.name];
+        el.value = Array.isArray(v) ? v.join(', ') : v ?? '';
+      }
+      $('#prev-before').src = t.imageBefore || ''; $('#prev-after').src = t.imageAfter || '';
+      $('#del').hidden = !sel;
+      if (sel) {
+        const cs = await api(`/api/trips/${sel}/comments`);
+        $('#comments').innerHTML = cs.map((c) => `<li><span><b>${esc(c.name)}:</b> ${esc(c.text)}</span><button data-c="${c.id}">✕</button></li>`).join('') || '<li class="muted">Trống</li>';
+        document.querySelectorAll('[data-c]').forEach((b) => (b.onclick = async () => { await api(`/api/trips/${sel}/comments/${b.dataset.c}`, { method: 'DELETE' }); toast('Đã xóa bình luận'); load(); }));
+      } else $('#comments').innerHTML = '';
+    }
+    $('#new').onclick = () => select(null);
+    $('#edit').onsubmit = async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      try {
+        const t = sel ? await api('/api/trips/' + sel, { method: 'PUT', body }) : await api('/api/trips', { method: 'POST', body });
+        sel = t.id; toast('Đã lưu ✔'); load();
+      } catch (err) { toast(err.message, true); }
+    };
+    $('#del').onclick = async () => { if (!sel || !confirm('Xóa chuyến đi này?')) return; await api('/api/trips/' + sel, { method: 'DELETE' }); sel = null; toast('Đã xóa'); load(); };
+    document.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = () => {
+      const file = inp.files[0]; if (!file) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        try {
+          const { url } = await api('/api/upload', { method: 'POST', body: { data: rd.result } });
+          $(`[name=${inp.dataset.target}]`).value = url;
+          $(inp.dataset.target === 'imageBefore' ? '#prev-before' : '#prev-after').src = url;
+          toast('Đã tải ảnh lên, bấm Lưu để áp dụng');
+        } catch (err) { toast(err.message, true); }
+      };
+      rd.readAsDataURL(file);
+    }));
+    if (token) start();
+  </script>
+</body>
+</html>
